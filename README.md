@@ -24,18 +24,18 @@ ReadOnlyCollection<Vector3D> vertices = mesh.Vertex;
 ReadOnlyCollection<Cycle> faces = mesh.Faces;
 ```
 
-Both latitude–longitude methods require `longitudeSegments >= 3` and `latitudeSegments >= 2`. For meshes built from a polyhedron, `divisions >= 1` sets the number of segments along each edge of the seed. The Fibonacci method accepts an exact `vertexCount >= 4`.
+Both latitude–longitude methods require `longitudeSegments >= 3` and `latitudeSegments >= 2`. For meshes built from a polyhedron or HEALPix, `divisions >= 1` sets the number of segments along each seed edge or base pixel edge. The Fibonacci method accepts an exact `vertexCount >= 4`.
 
 ## Face Options
 
-The default preserves all quadrilaterals. Pass `triangulate: true` to `UvSphere`, `EqualAreaUvSphere`, or `CubedSphere` to get only triangles. Use the same option with `EstimateCounts` to count the resulting faces.
+The default preserves all quadrilaterals. Pass `triangulate: true` to `UvSphere`, `EqualAreaUvSphere`, `CubedSphere`, `EquiangularCubedSphere`, or `HealpixSphere` to get only triangles. Use the same option with `EstimateCounts` to count the resulting faces.
 
 ```csharp
 Polyhedron3D mesh = UvSphere.Create(24, 12, triangulate: true);
 SphereMeshCounts counts = UvSphere.EstimateCounts(24, 12, triangulate: true);
 ```
 
-The static `GuaranteesPlanarPolygons` property describes planarity before triangulation. It is `true` for `UvSphere` and `EqualAreaUvSphere`, whose quadrilaterals have parallel opposite edges. It is `false` for `CubedSphere`, whose default output retains nonplanar quadrilaterals. Use `triangulate: true` for cubed-sphere operations that require planar faces. The tetrahedral, octahedral, icosahedral, and Fibonacci generators produce triangular faces.
+The static `GuaranteesPlanarPolygons` property describes planarity before triangulation. It is `true` for `UvSphere` and `EqualAreaUvSphere`, whose quadrilaterals have parallel opposite edges. Both cubed-sphere generators and `HealpixSphere` return `false`. Use `triangulate: true` for operations that require planar faces. The tetrahedral, octahedral, icosahedral, and Fibonacci generators produce triangular faces.
 
 ![Triangulated latitude–longitude mesh](sample_svgs/uv-sphere-triangulated.svg)
 
@@ -63,6 +63,12 @@ long edges = counts.EdgeCount;     // 480
 | ![Cubed sphere mesh](sample_svgs/cubed-sphere.svg) | ![Tetrahedral sphere mesh](sample_svgs/tetrahedral-sphere.svg) |
 | `CubedSphere.Create(5)` | `TetrahedralSphere.Create(8)` |
 | Each cube face is split into a 5 × 5 grid and projected onto the sphere. Every grid cell is a quadrilateral. | Each tetrahedron face is split into 64 triangles. The vertices are projected onto the sphere. |
+
+| Equiangular Cubed Sphere | HEALPix Sphere |
+| ---- | ---- |
+| ![Equiangular cubed sphere mesh](sample_svgs/equiangular-cubed-sphere.svg) | ![HEALPix sphere mesh](sample_svgs/healpix-sphere.svg) |
+| `EquiangularCubedSphere.Create(5)` | `HealpixSphere.Create(5)` |
+| Each cube face is sampled at equal intervals of its two central angles. [Nair et al. (2005)](https://journals.ametsoc.org/view/journals/mwre/133/4/mwr2890.1.xml) | Each of the 12 base pixels is subdivided into a 5 × 5 grid. Straight mesh edges join the corners of the equal-area curved pixels. [Calabretta and Roukema (2007)](https://doi.org/10.1111/j.1365-2966.2007.12297.x) |
 
 | Octahedral Sphere | Icosahedral Sphere |
 | ---- | ---- |

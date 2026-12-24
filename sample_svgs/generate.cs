@@ -17,6 +17,8 @@ WriteSvg("uv-sphere", "Latitude–longitude sphere", UvSphere.Create(24, 12));
 WriteSvg("uv-sphere-triangulated", "Triangulated latitude–longitude sphere", UvSphere.Create(24, 12, triangulate: true));
 WriteSvg("equal-area-uv-sphere", "Equal-area latitude–longitude sphere", EqualAreaUvSphere.Create(24, 12));
 WriteSvg("cubed-sphere", "Cubed sphere", CubedSphere.Create(5));
+WriteSvg("equiangular-cubed-sphere", "Equiangular cubed sphere", EquiangularCubedSphere.Create(5));
+WriteSvg("healpix-sphere", "HEALPix sphere", HealpixSphere.Create(5));
 WriteSvg("tetrahedral-sphere", "Tetrahedral sphere", TetrahedralSphere.Create(8));
 WriteSvg("octahedral-sphere", "Octahedral sphere", OctahedralSphere.Create(6));
 WriteSvg("icosahedral-sphere", "Icosahedral sphere", IcosahedralSphere.Create(4));

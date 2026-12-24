@@ -35,4 +35,20 @@ public readonly record struct SphereMeshCounts {
 
         return new SphereMeshCounts(checked((int)(seedTriangleCount * subdivisionsPerFace)));
     }
+
+    internal static SphereMeshCounts ForQuadrilateralSubdivision(int divisions, int seedQuadrilateralCount, bool triangulate) {
+        if (triangulate) {
+            return ForTriangularSubdivision(divisions, 2 * seedQuadrilateralCount);
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(divisions);
+        long subdivisionsPerFace = (long)divisions * divisions;
+        // A closed quadrilateral sphere has two more vertices than faces.
+        if (subdivisionsPerFace > (Array.MaxLength - 2) / seedQuadrilateralCount) {
+            throw new ArgumentOutOfRangeException(nameof(divisions), "The mesh has too many vertices.");
+        }
+
+        return new SphereMeshCounts(triangleCount: 0,
+            quadrilateralCount: checked((int)(seedQuadrilateralCount * subdivisionsPerFace)));
+    }
 }
