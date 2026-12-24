@@ -5,7 +5,7 @@ using DoubleDoubleGeometry.Geometry3D;
 namespace SphereMeshing;
 
 public static class HealpixSphere {
-    private const int BasePixels = 12;
+    private const int base_pixels = 12;
 
     /// <summary>Whether the polygon faces are guaranteed to be planar before triangulation.</summary>
     public static bool GuaranteesPlanarPolygons => false;
@@ -14,7 +14,7 @@ public static class HealpixSphere {
     /// <param name="divisions">Number of intervals along a base pixel edge, at least one.</param>
     /// <param name="triangulate">Whether to split each quadrilateral into two triangles.</param>
     public static SphereMeshCounts EstimateCounts(int divisions, bool triangulate = false) =>
-        SphereMeshCounts.ForQuadrilateralSubdivision(divisions, BasePixels, triangulate);
+        SphereMeshCounts.ForQuadrilateralSubdivision(divisions, base_pixels, triangulate);
 
     /// <summary>Creates a unit-sphere mesh by connecting the corners of HEALPix pixels.</summary>
     /// <remarks>Mesh edges join pixel corners by straight segments. The HEALPix projection defines equal-area curved cells on the sphere.</remarks>

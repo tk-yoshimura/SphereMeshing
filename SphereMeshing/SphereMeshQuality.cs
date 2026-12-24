@@ -5,7 +5,7 @@ using DoubleDoubleGeometry.Geometry3D;
 namespace SphereMeshing;
 
 public static class SphereMeshQuality {
-    private static readonly Sphere3D UnitSphere = new(Vector3D.Zero, 1d);
+    private static readonly Sphere3D unit_sphere = new(Vector3D.Zero, 1d);
 
     /// <summary>Computes Wadell sphericity from a positive surface area and enclosed volume.</summary>
     public static ddouble Sphericity(ddouble surfaceArea, ddouble volume) {
@@ -27,7 +27,7 @@ public static class SphereMeshQuality {
     /// </remarks>
     public static SphereMeshMetrics Measure(Polyhedron3D mesh, Sphere3D? referenceSphere = null) {
         ArgumentNullException.ThrowIfNull(mesh);
-        referenceSphere ??= UnitSphere;
+        referenceSphere ??= unit_sphere;
         if (referenceSphere.Center is null || !Sphere3D.IsFinite(referenceSphere) || referenceSphere.Radius <= 0d) {
             throw new ArgumentOutOfRangeException(nameof(referenceSphere), "The reference sphere must have a finite center and a positive finite radius.");
         }

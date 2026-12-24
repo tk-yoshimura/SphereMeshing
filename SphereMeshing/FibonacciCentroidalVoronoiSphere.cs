@@ -4,7 +4,7 @@ using DoubleDoubleGeometry.Geometry3D;
 namespace SphereMeshing;
 
 public static class FibonacciCentroidalVoronoiSphere {
-    private const int DefaultIterations = 10;
+    private const int default_iterations = 10;
 
     /// <summary>Whether the polygon faces are guaranteed to be planar before triangulation.</summary>
     public static bool GuaranteesPlanarPolygons => false;
@@ -14,7 +14,7 @@ public static class FibonacciCentroidalVoronoiSphere {
     /// <param name="siteCount">Number of initial Fibonacci lattice sites, at least four.</param>
     /// <param name="iterations">Number of Lloyd updates. Use zero to keep the initial sites.</param>
     /// <param name="triangulate">Whether to count the output after triangulation.</param>
-    public static SphereMeshCounts EstimateCounts(int siteCount, int iterations = DefaultIterations, bool triangulate = false) {
+    public static SphereMeshCounts EstimateCounts(int siteCount, int iterations = default_iterations, bool triangulate = false) {
         ArgumentOutOfRangeException.ThrowIfNegative(iterations);
         (int vertexCount, int faceCount) = SphericalVoronoiMesh.MeasureSize(siteCount, triangulate);
         if (triangulate) {
@@ -30,7 +30,7 @@ public static class FibonacciCentroidalVoronoiSphere {
     /// <param name="siteCount">Number of initial Fibonacci lattice sites, at least four.</param>
     /// <param name="iterations">Number of Lloyd updates. Use zero to keep the initial sites.</param>
     /// <param name="triangulate">Whether to split each cell into triangles without adding vertices.</param>
-    public static Polyhedron3D Create(int siteCount, int iterations = DefaultIterations, bool triangulate = false) {
+    public static Polyhedron3D Create(int siteCount, int iterations = default_iterations, bool triangulate = false) {
         ArgumentOutOfRangeException.ThrowIfNegative(iterations);
         (int vertexCount, int faceCount) = SphericalVoronoiMesh.MeasureSize(siteCount, triangulate);
         (Vector3D[] sites, (int A, int B, int C)[] triangles) = Relax(siteCount, iterations, vertexCount);
