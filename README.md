@@ -9,7 +9,8 @@ Double-double precision meshes for the unit sphere centered at the origin. Each 
 
 ## Install
 
-Add a project reference to [SphereMeshing.csproj](SphereMeshing/SphereMeshing.csproj).
+[Download DLL](https://github.com/tk-yoshimura/SphereMeshing/releases)\
+[Download Nuget](https://www.nuget.org/packages/tyoshimura.spheremeshing/)
 
 ## Usage
 
