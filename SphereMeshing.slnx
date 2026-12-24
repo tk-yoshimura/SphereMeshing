@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SphereMeshingTest/SphereMeshingTest.csproj" Id="63b01a52-470a-4dc8-baac-8c108f7ed0d9" />
+  <Project Path="SphereMeshing\SphereMeshing.csproj" />
+</Solution>
