@@ -12,7 +12,7 @@ namespace SphereMeshingTest {
         }
 
         public static void IsTriangulationOf(Polyhedron3D mesh, Polyhedron3D triangles, SphereMeshCounts counts, bool planar = true) {
-            int diagonalCount = mesh.Faces.Count(face => face.Count == 4);
+            int diagonalCount = mesh.Faces.Sum(face => face.Count - 3);
 
             IsTriangular(triangles, counts, mesh.Faces.Count + diagonalCount);
             Assert.IsTrue(mesh.Vertex.SequenceEqual(triangles.Vertex));
@@ -30,6 +30,9 @@ namespace SphereMeshingTest {
             Assert.AreEqual(mesh.Edges, counts.EdgeCount);
             Assert.AreEqual(mesh.Faces.Count(face => face.Count == 3), counts.TriangleCount);
             Assert.AreEqual(mesh.Faces.Count(face => face.Count == 4), counts.QuadrilateralCount);
+            Assert.AreEqual(mesh.Faces.Count(face => face.Count == 5), counts.PentagonCount);
+            Assert.AreEqual(mesh.Faces.Count(face => face.Count == 6), counts.HexagonCount);
+            Assert.AreEqual(mesh.Faces.Count(face => face.Count >= 7), counts.OtherPolygonCount);
             Assert.AreEqual(mesh.Vertices, mesh.Vertex.Distinct().Count());
             foreach (Vector3D vertex in mesh.Vertex) {
                 Assert.IsTrue(ddouble.Abs(vertex.Norm - 1) < 1e-29, $"Vertex {vertex} is off the unit sphere.");
@@ -40,8 +43,11 @@ namespace SphereMeshingTest {
                 Vector3D a = mesh.Vertex[face[0]], b = mesh.Vertex[face[1]], c = mesh.Vertex[face[2]];
                 Vector3D normal = Vector3D.Cross(b - a, c - a);
                 Assert.IsTrue(Vector3D.Dot(normal, a) > 0, $"Face {face} is degenerate or faces inward.");
-                if (planar && face.Count == 4) {
-                    Assert.IsTrue(ddouble.Abs(Vector3D.Dot(normal.Normal, mesh.Vertex[face[3]] - a)) < 1e-29);
+                if (planar && face.Count > 3) {
+                    Vector3D unitNormal = normal.Normal;
+                    for (int i = 3; i < face.Count; i++) {
+                        Assert.IsTrue(ddouble.Abs(Vector3D.Dot(unitNormal, mesh.Vertex[face[i]] - a)) < 1e-29);
+                    }
                 }
 
                 foreach ((int from, int to) in face.Edge) {

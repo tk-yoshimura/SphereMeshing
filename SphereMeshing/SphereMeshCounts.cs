@@ -1,6 +1,6 @@
 namespace SphereMeshing;
 
-/// <summary>The exact element counts of a closed sphere mesh with triangular or quadrilateral faces.</summary>
+/// <summary>The exact element counts of a closed sphere mesh.</summary>
 public readonly record struct SphereMeshCounts {
     /// <summary>The number of shared vertices.</summary>
     public int VertexCount { get; }
@@ -9,7 +9,7 @@ public readonly record struct SphereMeshCounts {
     public long EdgeCount { get; }
 
     /// <summary>The total number of faces.</summary>
-    public int PolygonCount => checked(TriangleCount + QuadrilateralCount);
+    public int PolygonCount => checked(TriangleCount + QuadrilateralCount + PentagonCount + HexagonCount + OtherPolygonCount);
 
     /// <summary>The number of triangular faces.</summary>
     public int TriangleCount { get; }
@@ -17,13 +17,50 @@ public readonly record struct SphereMeshCounts {
     /// <summary>The number of quadrilateral faces.</summary>
     public int QuadrilateralCount { get; }
 
-    internal SphereMeshCounts(int triangleCount, int quadrilateralCount = 0) {
+    /// <summary>The number of pentagonal faces.</summary>
+    public int PentagonCount { get; }
+
+    /// <summary>The number of hexagonal faces.</summary>
+    public int HexagonCount { get; }
+
+    /// <summary>The number of faces with seven or more sides.</summary>
+    public int OtherPolygonCount { get; }
+
+    internal SphereMeshCounts(int triangleCount, int quadrilateralCount = 0, int pentagonCount = 0, int hexagonCount = 0)
+        : this(triangleCount, quadrilateralCount, pentagonCount, hexagonCount, 0, 0) { }
+
+    private SphereMeshCounts(int triangleCount, int quadrilateralCount, int pentagonCount, int hexagonCount,
+        int otherPolygonCount, long otherPolygonSideCount) {
         TriangleCount = triangleCount;
         QuadrilateralCount = quadrilateralCount;
+        PentagonCount = pentagonCount;
+        HexagonCount = hexagonCount;
+        OtherPolygonCount = otherPolygonCount;
 
         // Each edge belongs to two faces, and a sphere satisfies V - E + F = 2.
-        EdgeCount = (3L * triangleCount + 4L * quadrilateralCount) / 2;
+        EdgeCount = (3L * triangleCount + 4L * quadrilateralCount + 5L * pentagonCount + 6L * hexagonCount + otherPolygonSideCount) / 2;
         VertexCount = checked((int)(2 + EdgeCount - PolygonCount));
+    }
+
+    internal static SphereMeshCounts FromFaceSizes(ReadOnlySpan<int> faceSizes) {
+        int triangles = 0, quadrilaterals = 0, pentagons = 0, hexagons = 0, other = 0;
+        long otherSides = 0;
+        foreach (int size in faceSizes) {
+            switch (size) {
+                case 3: triangles++; break;
+                case 4: quadrilaterals++; break;
+                case 5: pentagons++; break;
+                case 6: hexagons++; break;
+                default:
+                    if (size < 3) {
+                        throw new InvalidOperationException("Each face must have at least three sides.");
+                    }
+                    other++;
+                    otherSides += size;
+                    break;
+            }
+        }
+        return new SphereMeshCounts(triangles, quadrilaterals, pentagons, hexagons, other, otherSides);
     }
 
     internal static SphereMeshCounts ForTriangularSubdivision(int divisions, int seedTriangleCount) {

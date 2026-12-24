@@ -23,6 +23,14 @@ WriteSvg("tetrahedral-sphere", "Tetrahedral sphere", TetrahedralSphere.Create(8)
 WriteSvg("octahedral-sphere", "Octahedral sphere", OctahedralSphere.Create(6));
 WriteSvg("icosahedral-sphere", "Icosahedral sphere", IcosahedralSphere.Create(4));
 WriteSvg("fibonacci-sphere", "Fibonacci sphere", FibonacciSphere.Create(162));
+WriteSvg("fibonacci-voronoi-sphere", "Fibonacci Voronoi sphere", FibonacciVoronoiSphere.Create(128));
+WriteSvg("fibonacci-voronoi-sphere-triangulated", "Triangulated Fibonacci Voronoi sphere", FibonacciVoronoiSphere.Create(128, triangulate: true));
+WriteSvg("fibonacci-centroidal-voronoi-sphere", "Fibonacci centroidal Voronoi sphere after 10 Lloyd updates",
+    FibonacciCentroidalVoronoiSphere.Create(128, iterations: 10));
+WriteSvg("fibonacci-centroidal-voronoi-sphere-triangulated", "Triangulated Fibonacci centroidal Voronoi sphere after 10 Lloyd updates",
+    FibonacciCentroidalVoronoiSphere.Create(128, iterations: 10, triangulate: true));
+WriteSvg("goldberg-sphere", "Goldberg sphere (2, 1)", GoldbergSphere.Create(2, 1));
+WriteSvg("goldberg-sphere-triangulated", "Triangulated Goldberg sphere (2, 1)", GoldbergSphere.Create(2, 1, triangulate: true));
 
 void WriteSvg(string name, string title, Polyhedron3D mesh) {
     Vector3D view = new Vector3D(3, 2, 1.6).Normal;
